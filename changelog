@@ -1,5 +1,21 @@
 Changelog
 Device: Xiaomi Mi 11 Lite 5G (renoir)
+Date: 23/12/2026
+* Dolby Atmos & Audio Architecture
+  * Completely resolved Dolby Atmos UI force-close issues caused by boot-time audioserver binder race conditions.
+  * Implemented resilient lazy-initialization and recovery loops in DolbyController to gracefully handle audioserver state transitions without crashing.
+  * Linked master toggle directly to preference states, enabling dynamic real-time unlocking of Graphic EQ, Intelligent EQ, Dialogue, Bass, and Virtualization controls without requiring a device reboot.
+  * Guarded against IndexOutOfBoundsException in DolbySettingsFragment when querying media devices while audio is idle or headphones are disconnected.
+  * Dropped conflicting Qualcomm volume_listener postprocess stream hooks in sm8350-common audio_effects.xml, granting Dolby DAP exclusive, unhindered session 0 attachment.
+  * Verified native Spatial Audio binaural virtualization routing across built-in speakers, wired headphones, and Bluetooth AAC.
+* Dolby Vision & Hardware Media Pipeline
+  * Verified active dolbycodec2 HDR frame metadata processing on hardware.
+  * Ensured uninterrupted 4K and 1080p video playback without buffer starvation or decoder stalls.
+* Kernel & Root Core
+  * Hardened Linux 5.4.305 LTS Kernel (renoir_defconfig) compiled with Clang ThinLTO, CFI, and SCS.
+  * Integrated Multi-Manager root framework (BakaSU v1.0.0) with SuSFS v2.4.0 syscall interception and NoMount VFS redirection.
+  * Retained Japanese FeliCa NFC (NXP PN557) routing and 512GB MicroSD controller settling delay.
+
 Date: 11/11/2026
 * Call Recording
   * Re-enabled built-in Basic Call Recorder (BCR) with privileged permissions.
